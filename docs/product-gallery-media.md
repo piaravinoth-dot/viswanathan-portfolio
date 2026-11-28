@@ -6,7 +6,9 @@ Existing approved layout and six case studies are preserved. This is a feature-b
 - Praja Parugu: original entry screen plus two reviewed actual gameplay frames from the same runs.
 - Vasool Babu Birthday: existing original entry screen; gameplay screens coming soon, supplied by owner. No further automated capture.
 - Maata: neutral screens coming soon placeholder; owner to supply images.
-- Content Tracker: existing case-study artwork to be converted to WebP, no live login or capture.
+- Content Tracker: original case-study cover from public/social/content-tracker.png, converted to WebP without changing its composition. No live login or capture.
 - Other product images retain their existing provenance and captions. Public entry screens are not represented as authenticated workspaces.
 
 Permanent read-only gallery-browser-qa checks the production build, SEO, responsive layouts, image dimensions/formats, lazy loading, keyboard access, filters, six case-study links and homepage carousel. Owner approval is required before any production merge.
+
+Temporary media-transfer workflow and capture scripts removed. No automatic product capture remains in the permanent gallery QA workflow. No package or lockfile changes.

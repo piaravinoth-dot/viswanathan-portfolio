@@ -29,6 +29,8 @@ try{
   assert.equal(await page.getByText('Gameplay screens coming soon',{exact:true}).count(),1);
   assert.equal(await page.locator('.pg-gameplay img').count(),2);
   const metadata=await page.locator('.pg-visual img').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),alt:img.alt,width:img.getAttribute('width'),height:img.getAttribute('height'),loading:img.getAttribute('loading')})));
+  assert.equal(metadata.length,15);
+  assert.ok(metadata.some(x=>x.src==="/portfolio-media/products/content-tracker-cover-c8f797c0653a.webp"));
   assert.ok(metadata.every((x,i)=>/\.(webp|avif)$/i.test(x.src)&&x.alt.trim()&&Number(x.width)>0&&Number(x.height)>0&&(i===0?x.loading==='eager':x.loading==='lazy')));
   await page.locator('.pg-visual img').evaluateAll(async images=>{await Promise.all(images.map(async img=>{img.loading='eager';await img.decode();if(img.naturalWidth!==Number(img.getAttribute('width'))||img.naturalHeight!==Number(img.getAttribute('height')))throw Error('Intrinsic size mismatch: '+img.getAttribute('src'))}))});
   assert.deepEqual(errors,[]);

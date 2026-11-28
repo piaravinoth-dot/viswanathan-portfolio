@@ -75,7 +75,16 @@ export const portfolioProducts:PortfolioProduct[]=[
     "status": "",
     "featured": true,
     "accent": "#d7ab95",
-    "media": null,
+    "media": {
+      "cover": "/portfolio-media/products/content-tracker-cover-c8f797c0653a.webp",
+      "alt": "Content Tracker original case-study title artwork, with black typography on a warm paper background",
+      "label": "Original case-study cover",
+      "source": "cover",
+      "orientation": "landscape",
+      "needsCapture": true,
+      "width": 1200,
+      "height": 630
+    },
     "caseStudyUrl": "/work/content-tracker"
   },
   {
