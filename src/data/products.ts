@@ -123,12 +123,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "description": "A jewellery website with Thanga Marabu, a monthly gold-savings plan, for a Tirunelveli showroom.",
     "status": "Private preview",
     "featured": false,
-    "accent": "/portfolio-media/products/bgj-catalogue-b01.webp",
+    "accent": "#d0b28b",
     "media": {
-      "cover": "Original showroom catalogue photograph",
-      "alt": "Balaganesh Jewellers — asset",
-      "label": "asset",
-      "source": "pending"
+      "cover": "/portfolio-media/products/bgj-catalogue-b01.webp",
+      "alt": "Balaganesh Jewellers — Original showroom catalogue photograph",
+      "label": "Original showroom catalogue photograph",
+      "source": "asset"
     }
   },
   {
@@ -139,12 +139,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "description": "A shared dashboard that runs a campus hiring drive, from college outreach to joining.",
     "status": "Internal use",
     "featured": false,
-    "accent": "/portfolio-media/products/campushire-icon.svg",
+    "accent": "#9ab6d7",
     "media": {
-      "cover": "Original CampusHire app mark",
-      "alt": "CampusHire — asset",
-      "label": "asset",
-      "source": "pending"
+      "cover": "/portfolio-media/products/campushire-icon.svg",
+      "alt": "CampusHire — Original CampusHire app mark",
+      "label": "Original CampusHire app mark",
+      "source": "asset"
     }
   },
   {
@@ -188,12 +188,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "description": "A satirical 3D browser game: climb a cake mountain past five toll gates with a ₹25,000 wallet.",
     "status": "Live",
     "featured": false,
-    "accent": "/portfolio-media/products/vasool-babu-site-poster.webp",
+    "accent": "#d7ab95",
     "media": {
-      "cover": "Original project landing-page video poster (not gameplay)",
-      "alt": "Vasool Babu Birthday — asset",
-      "label": "asset",
-      "source": "pending"
+      "cover": "/portfolio-media/products/vasool-babu-site-poster.webp",
+      "alt": "Vasool Babu Birthday — Original project landing-page video poster (not gameplay)",
+      "label": "Original project landing-page video poster (not gameplay)",
+      "source": "asset"
     }
   },
   {
