@@ -11,6 +11,7 @@ const targets=[
  ['vasool-babu-public-site','https://revanthreddybirthday.netlify.app/',1440,900],
  ['vasool-babu-game','https://revanthreddybirthday.netlify.app/game.html',1440,900],
  ['maata','https://maata-learn.vimad.chatgpt.site/',430,932],
+ ['content-tracker','https://telangana-content-tracker.vimad.chatgpt.site/',1440,900],
  ['telugu-caption-studio','https://telugu-caption-studio.vimad.chatgpt.site/',1440,900],
  ['praja-parugu','https://praja-parugu-review.vercel.app/',1440,900]
 ];
