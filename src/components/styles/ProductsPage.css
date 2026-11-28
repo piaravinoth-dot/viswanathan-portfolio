@@ -77,3 +77,10 @@ body:has(.product-gallery-page){overflow-y:auto;overflow-x:hidden}
 @media(min-width:901px){.pg-entry-featured:first-child .pg-visual-screenshot img{padding:clamp(12px,2vw,36px)}}
 .pg-visual-mobile img{padding:8px 0;max-height:100%;max-width:100%}
 @media(max-width:600px){.pg-visual-mobile{aspect-ratio:4/5}.pg-visual-mobile img{padding:10px 0}.pg-visual-mobile.pg-visual-screenshot img{width:auto;height:100%}}
+/* Media-only additions: neutral unavailable state and optional gameplay stills. */
+.pg-visual-placeholder{display:grid;place-items:center;grid-template-rows:1fr;background:#171e27;border:1px solid #ffffff25;color:var(--pg-muted);text-align:center;padding:24px;font-size:14px;letter-spacing:.015em}
+.pg-entry-pending:has(.pg-visual-placeholder){border-top:0;padding-top:0}
+.pg-gameplay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pg-gameplay:has(>figure:only-child){grid-template-columns:minmax(0,1fr)}
+.pg-gameplay .pg-visual{aspect-ratio:16/10}
+@media(max-width:600px){.pg-gameplay{grid-template-columns:minmax(0,1fr)}}

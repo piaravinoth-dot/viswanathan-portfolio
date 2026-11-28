@@ -25,6 +25,9 @@ try{
   for(const [name,count] of [['AI & Creative Tools',3],['Productivity & Intelligence',6],['Web & Mobile',3],['Games',2],['All products',14]]){
    await page.getByRole('button',{name,exact:true}).click();assert.equal(await page.locator('.pg-entry').count(),count);
   }
+  assert.equal(await page.getByText('Screens coming soon',{exact:true}).count(),1);
+  const metadata=await page.locator('.pg-visual img').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),alt:img.alt,width:img.getAttribute('width'),height:img.getAttribute('height'),loading:img.getAttribute('loading')})));
+  assert.ok(metadata.every((x,i)=>x.alt.trim()&&Number(x.width)>0&&Number(x.height)>0&&(i===0?x.loading==='eager':x.loading==='lazy')));
   await page.locator('.pg-visual img').evaluateAll(async images=>{await Promise.all(images.map(async img=>{img.loading='eager';await img.decode()}))});
   assert.deepEqual(errors,[]);
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});

@@ -66,7 +66,7 @@ jobs:
           npm install --no-save --ignore-scripts playwright
           npx playwright install --with-deps chromium
       - name: Capture known public product entry points without authentication
-        run: node scripts/capture-product-candidates.mjs
+        run: node scripts/capture-gallery-final.mjs
       - name: Store capture candidates for review, never publish automatically
         if: always()
         uses: actions/upload-artifact@v4

@@ -27,3 +27,8 @@ Feature-branch development preview. 12 of 14 products now have original source c
 
 ## QA
 Run the Product Gallery Preview QA workflow: build, SEO, browser and WCAG audit at 320/390/768/1440px, category filters, keyboard skip, image decoding and homepage carousel preservation. Keep PR #22 draft until capture gaps and owner approval are resolved.
+
+## Latest media completion pass
+- Maata and Content Tracker returned HTTP 401 and 403 respectively; use labelled neutral placeholders until authorized captures exist. No access bypass. Content Tracker's non-screenshot cover is no longer shown in the gallery.
+- Added explicit intrinsic dimensions for current gallery media and optional gameplay figure support. Existing Content Studio JPEG and CampusHire sample-name screenshot are being converted/redacted for the gallery; source case studies remain untouched.
+- Existing read-only preview QA workflow captures the original public games without registration or form submissions; candidate WebPs are uploaded for review before integration.

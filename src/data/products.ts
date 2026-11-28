@@ -1,6 +1,7 @@
 export const productCategories=["AI & Creative Tools","Productivity & Intelligence","Web & Mobile","Games"] as const;
 export type ProductCategory=typeof productCategories[number];
-export type PortfolioProduct={slug:string;name:string;category:ProductCategory;kind:string;description:string;status:string;featured:boolean;accent:string;media:{cover:string;alt:string;label:string;source:"screenshot"|"illustration"|"cover"|"asset";orientation?:"portrait"|"landscape";needsCapture?:boolean}|null;caseStudyUrl?:string};
+export type ProductMedia={cover:string;alt:string;label:string;source:"screenshot"|"illustration"|"cover"|"asset";width:number;height:number;orientation?:"portrait"|"landscape";needsCapture?:boolean};
+export type PortfolioProduct={slug:string;name:string;category:ProductCategory;kind:string;description:string;status:string;featured:boolean;accent:string;media:ProductMedia|null;gameplay?:ProductMedia[];caseStudyUrl?:string};
 export const portfolioProducts:PortfolioProduct[]=[
   {
     "slug": "ai-design-studio",
@@ -17,7 +18,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original application workspace screenshot",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": false
+      "needsCapture": false,
+      "width": 1440,
+      "height": 900
     },
     "caseStudyUrl": "/work/ai-design-studio"
   },
@@ -34,7 +37,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "cover": "/evidence/content-studio/news-20261021.jpg",
       "alt": "Content Studio — Original news workspace capture",
       "label": "Original news workspace capture",
-      "source": "screenshot"
+      "source": "screenshot",
+      "width": 1348,
+      "height": 926
     },
     "caseStudyUrl": "/work/content-studio"
   },
@@ -53,7 +58,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original analytics workspace · operational data redacted",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": false
+      "needsCapture": false,
+      "width": 1348,
+      "height": 926
     },
     "caseStudyUrl": "/work/social-media-intelligence"
   },
@@ -66,12 +73,7 @@ export const portfolioProducts:PortfolioProduct[]=[
     "status": "",
     "featured": true,
     "accent": "#d7ab95",
-    "media": {
-      "cover": "/social/content-tracker.png",
-      "alt": "Content Tracker — Existing case-study cover",
-      "label": "Existing case-study cover",
-      "source": "cover"
-    },
+    "media": null,
     "caseStudyUrl": "/work/content-tracker"
   },
   {
@@ -89,7 +91,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original public sign-in screen (workspace capture pending)",
       "source": "screenshot",
       "orientation": "portrait",
-      "needsCapture": true
+      "needsCapture": true,
+      "width": 430,
+      "height": 932
     },
     "caseStudyUrl": "/work/splitmate"
   },
@@ -108,7 +112,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original product website (Windows app capture pending)",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": true
+      "needsCapture": true,
+      "width": 1440,
+      "height": 900
     },
     "caseStudyUrl": "/work/clip-studio"
   },
@@ -127,7 +133,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original mobile web application screenshot",
       "source": "screenshot",
       "orientation": "portrait",
-      "needsCapture": false
+      "needsCapture": false,
+      "width": 430,
+      "height": 932
     }
   },
   {
@@ -145,7 +153,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original Android customer-app catalogue · website capture pending",
       "source": "screenshot",
       "orientation": "portrait",
-      "needsCapture": true
+      "needsCapture": true,
+      "width": 320,
+      "height": 640
     }
   },
   {
@@ -163,7 +173,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original QA demo dashboard · sample data",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": false
+      "needsCapture": false,
+      "width": 1440,
+      "height": 900
     }
   },
   {
@@ -181,7 +193,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original public welcome screen · workspace capture pending",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": true
+      "needsCapture": true,
+      "width": 1440,
+      "height": 900
     }
   },
   {
@@ -210,7 +224,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original local prototype and sample report preview",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": false
+      "needsCapture": false,
+      "width": 1440,
+      "height": 900
     }
   },
   {
@@ -228,7 +244,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original game entry screen (gameplay capture pending)",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": true
+      "needsCapture": true,
+      "width": 1440,
+      "height": 900
     }
   },
   {
@@ -246,7 +264,9 @@ export const portfolioProducts:PortfolioProduct[]=[
       "label": "Original 3D development-build entry screen · gameplay capture pending",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": true
+      "needsCapture": true,
+      "width": 1440,
+      "height": 900
     }
   }
 ];

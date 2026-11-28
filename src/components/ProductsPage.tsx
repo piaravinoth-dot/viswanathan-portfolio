@@ -1,25 +1,28 @@
 import {useState} from "react";
 import {MdArrowBack,MdArrowOutward,MdArrowForward} from "react-icons/md";
-import {portfolioProducts,productCategories,type PortfolioProduct,type ProductCategory} from "../data/products";
+import {portfolioProducts,productCategories,type PortfolioProduct,type ProductCategory,type ProductMedia} from "../data/products";
 import "./styles/ProductsPage.css";
 
 const filters=["All products",...productCategories] as const;
 type Filter="All products"|ProductCategory;
 
+function ProductFigure({visual,eager=false}:{visual:ProductMedia;eager?:boolean}){
+  return <figure className={`pg-visual pg-visual-${visual.source}${visual.orientation==="portrait"?" pg-visual-mobile":""}`}>
+    <img src={visual.cover} alt={visual.alt} width={visual.width} height={visual.height} loading={eager?"eager":"lazy"} decoding="async" fetchPriority={eager?"high":"auto"}/>
+    <figcaption>{visual.label}</figcaption>
+  </figure>;
+}
 function ProductEntry({product,index}:{product:PortfolioProduct;index:number}){
   const visual=product.media;
   return <article className={`pg-entry${!visual?" pg-entry-pending":""}${product.featured?" pg-entry-featured":""}`} style={{"--pg-tone":product.accent} as React.CSSProperties}>
-    {visual&&<figure className={`pg-visual pg-visual-${visual.source}${visual.orientation==="portrait"?" pg-visual-mobile":""}`}>
-      <img src={visual.cover} alt={visual.alt} loading={index===0?"eager":"lazy"} decoding="async" fetchPriority={index===0?"high":"auto"}/>
-      <figcaption>{visual.label}</figcaption>
-    </figure>}
+    {visual?<ProductFigure visual={visual} eager={index===0}/>:<div className="pg-visual pg-visual-placeholder"><span>{product.slug==="maata"?"Screens coming soon":"Original interface capture pending"}</span></div>}
+    {product.gameplay?.length?<div className="pg-gameplay" aria-label={product.name+" gameplay captures"}>{product.gameplay.map(shot=><ProductFigure key={shot.cover} visual={shot}/>)}</div>:null}
     <div className="pg-entry-copy">
       <div className="pg-entry-meta"><span>{String(index+1).padStart(2,"0")} / {product.category}</span>{product.status&&<span className="pg-status">{product.status}</span>}</div>
       <h3>{product.name}</h3>
       <p className="pg-kind">{product.kind}</p>
       <p className="pg-description">{product.description}</p>
       {product.caseStudyUrl?<a className="pg-case-link" href={product.caseStudyUrl}>View case study <MdArrowOutward aria-hidden="true"/></a>:null}
-      {!visual&&<span className="pg-media-note">Product imagery pending</span>}
       {visual&&(visual.source!=="screenshot"||visual.needsCapture)&&<span className="pg-media-note">Interface capture pending</span>}
     </div>
   </article>;
