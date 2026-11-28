@@ -18,7 +18,10 @@ const moreProducts=[
   {name:"CampusHire",description:"A shared dashboard that runs a campus hiring drive, from college outreach to joining.",kind:"Internal recruitment tool",status:"Internal use"},
   {name:"Telugu Caption Studio",description:"Natural Telugu captions from an image or video, written as header, body and footer.",kind:"AI writing tool",status:"Prototype"},
   {name:"Maata",description:"Beginner Kannada for Telugu and English speakers, in short staged lessons.",kind:"Language-learning app",status:"Early preview"},
-  {name:"Digital Jathagam Studio",description:"Tamil-first horoscope reports, generated as a printable PDF.",kind:"Tamil product · PDF reports",status:"Prototype"}
+  {name:"Digital Jathagam Studio",description:"Tamil-first horoscope reports, generated as a printable PDF.",kind:"Tamil product · PDF reports",status:"Prototype"},
+  {name:"Vasool Babu Birthday",description:"A satirical 3D browser game: climb a cake mountain past five toll gates with a ₹25,000 wallet.",kind:"Browser game · Three.js · Telugu & English",status:"Live"},
+  {name:"Praja Parugu",description:"A 3D campaign runner game following Telangana from 2014 to 2028, ending in a playable ballot."
+,kind:"Campaign game · 3D runner",status:"In development"}
 ];
 const ProductVisual=({type}:{type:string})=>{
 if(type==="studio")return <div className="pv-studio"><div className="pv-bar"><span className="pv-dots">● ● ●</span><span>AI DESIGN STUDIO</span><span>EXPORT ↗</span></div><div className="pv-studio-main"><div className="pv-tools"><span>✦</span><span>▧</span><span>◫</span><span>◈</span></div><div className="pv-canvas"><img width={1200} height={760} src="/portfolio-media/ai-studio-workspace-82af406d5583.svg" alt="AI Design Studio visual workspace illustration"/><div className="pv-float">✦ &nbsp; Create with intention</div></div><div className="pv-properties"><b>Layers</b><span>01 &nbsp; Artwork</span><span>02 &nbsp; Typography</span><span>03 &nbsp; Background</span></div></div></div>;
