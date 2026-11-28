@@ -59,3 +59,12 @@ body:has(.product-gallery-page){overflow-y:auto;overflow-x:hidden}
 @media(max-width:900px){.pg-nav-inner,.pg-main{width:calc(100% - 48px)}.pg-hero-bottom{grid-template-columns:1fr;gap:24px}.pg-filter-bar{align-items:flex-start;flex-direction:column}.pg-grid{gap:38px 22px}}
 @media(max-width:600px){.pg-nav-inner,.pg-main{width:calc(100% - 40px)}.pg-nav-inner{min-height:64px;gap:10px}.pg-nav nav{gap:12px}.pg-nav nav a{font-size:10px;letter-spacing:0}.pg-monogram{font-size:20px}.pg-hero{padding:34px 0 40px}.pg-back{margin-bottom:20px}.pg-hero h1{font-size:clamp(49px,13vw,76px)}.pg-eyebrow{font-size:10px;letter-spacing:.09em}.pg-hero-bottom{margin-top:24px}.pg-stats{gap:10px}.pg-stats span{font-size:11px}.pg-filters{gap:6px}.pg-filters button{font-size:12px;padding:8px 11px}.pg-grid{grid-template-columns:1fr;gap:34px}.pg-entry-featured:first-child .pg-visual{aspect-ratio:16/10}.pg-group-heading{align-items:flex-start;gap:12px}.pg-group-heading>span{font-size:9px;padding-top:3px}.pg-group-heading h2{font-size:34px}.pg-entry-meta{flex-wrap:wrap}.pg-status{text-align:left}.pg-entry h3{font-size:29px}.pg-description{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.pg-visual img,.pg-case-link svg{transition:none}.pg-entry:hover .pg-visual img,.pg-case-link:hover svg{transform:none}}
+/* Keep captions outside the artwork, so the evidence itself stays unobscured. */
+.pg-visual{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.pg-visual img{min-height:0;max-height:100%;margin:auto}
+.pg-visual figcaption{position:static;max-width:none;width:100%;border-radius:0;background:#10151c;color:#d8dce0;padding:8px 12px;text-align:left;font-size:11px}
+.pg-visual-screenshot img{padding:clamp(8px,2vw,24px)}
+.pg-visual-asset img[src$="campushire-icon.svg"]{width:30%;height:auto;max-height:70%}
+.pg-filters button:focus-visible{outline-offset:2px}
+.pg-group-heading>span{flex-shrink:0}
+@media(max-width:380px){.pg-nav-inner,.pg-main{width:calc(100% - 32px)}.pg-nav nav{gap:9px}.pg-hero h1{font-size:clamp(42px,12.5vw,49px)}.pg-group-heading{flex-wrap:wrap}.pg-hero-bottom>p{font-size:16px}.pg-stats span{font-size:10px}}

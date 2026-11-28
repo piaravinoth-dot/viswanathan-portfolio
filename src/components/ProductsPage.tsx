@@ -10,7 +10,7 @@ function ProductEntry({product,index}:{product:PortfolioProduct;index:number}){
   const visual=product.media;
   return <article className={`pg-entry${!visual?" pg-entry-pending":""}${product.featured?" pg-entry-featured":""}`} style={{"--pg-tone":product.accent} as React.CSSProperties}>
     {visual&&<figure className={`pg-visual pg-visual-${visual.source}`}>
-      <img src={visual.cover} alt={visual.alt} loading={index===0?"eager":"lazy"} decoding="async"/>
+      <img src={visual.cover} alt={visual.alt} loading={index===0?"eager":"lazy"} decoding="async" fetchPriority={index===0?"high":"auto"}/>
       <figcaption>{visual.label}</figcaption>
     </figure>}
     <div className="pg-entry-copy">
@@ -42,7 +42,7 @@ export default function ProductsPage(){
         <a className="pg-back" href="/#products"><MdArrowBack aria-hidden="true"/> Back to portfolio</a>
         <p className="pg-eyebrow">01 / PRODUCT DESIGN &amp; CREATIVE TECHNOLOGY</p>
         <h1>Products, made<br/><em>to interact.</em></h1>
-        <div className="pg-hero-bottom"><p>Designing and building digital products at the intersection of creativity, technology and everyday life.</p><div className="pg-stats"><div><strong>{String(portfolioProducts.length).padStart(2,"0")}</strong><span>Digital products</span></div><div><strong>06</strong><span>Case studies</span></div><div><strong>02</strong><span>Interactive games</span></div></div></div>
+        <div className="pg-hero-bottom"><p>Designing and building digital products at the intersection of creativity, technology and everyday life.</p><div className="pg-stats"><div><strong>{String(portfolioProducts.length).padStart(2,"0")}</strong><span>Digital products</span></div><div><strong>{String(portfolioProducts.filter(p=>p.featured).length).padStart(2,"0")}</strong><span>Case studies</span></div><div><strong>{String(portfolioProducts.filter(p=>p.category==="Games").length).padStart(2,"0")}</strong><span>Interactive games</span></div></div></div>
       </section>
       <section className="pg-collection" aria-label="Product collection">
         <div className="pg-filter-bar"><div className="pg-filters" role="group" aria-label="Filter products">{filters.map(item=><button type="button" key={item} onClick={()=>setFilter(item)} aria-pressed={filter===item}>{item}</button>)}</div><p role="status" aria-live="polite">{visible.length} of {portfolioProducts.length} products</p></div>
