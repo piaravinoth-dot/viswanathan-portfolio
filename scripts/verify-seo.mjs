@@ -21,7 +21,7 @@ for(const page of pages){
  if(descriptions.has(page.description))fail('duplicate description');descriptions.add(page.description);
  const canonical=tags.filter(t=>attr(t,'rel')==='canonical');
  if(canonical.length!==1||attr(canonical[0],'href')!==origin+page.path)fail('canonical is not the public route');
- for(const [key,value] of [['og:title',escape(page.title)],['og:description',escape(page.description)],['og:url',origin+page.path],['og:type',page.path==='/'?'website':'article'],['og:image',`${origin}/social/${page.slug}.png`]])if(meta('property',key)[0]!==value)fail('incorrect '+key);
+ for(const [key,value] of [['og:title',escape(page.title)],['og:description',escape(page.description)],['og:url',origin+page.path],['og:type',page.path==='/'||page.path==='/products'?'website':'article'],['og:image',`${origin}/social/${page.slug}.png`]])if(meta('property',key)[0]!==value)fail('incorrect '+key);
  for(const [key,value] of [['twitter:card','summary_large_image'],['twitter:title',escape(page.title)],['twitter:description',escape(page.description)],['twitter:image',`${origin}/social/${page.slug}.png`],['theme-color',page.background]])if(meta('name',key)[0]!==value)fail('incorrect '+key);
  if(meta('name','robots').some(value=>/noindex/i.test(value)))fail('public page blocks indexing');
  const h1=[...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
@@ -34,7 +34,7 @@ for(const page of pages){
  for(const image of html.matchAll(/<img\b[^>]*>/g))if(attr(image[0],'alt')===undefined)fail('image is missing alt text');
  try{
   const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
-  if(schemas.length!==1||schemas[0].url!==origin+page.path||schemas[0]['@type']!==(page.path==='/'?'ProfilePage':'CreativeWork'))fail('incorrect structured data');
+  if(schemas.length!==1||schemas[0].url!==origin+page.path||schemas[0]['@type']!==(page.path==='/'?'ProfilePage':page.path==='/products'?'CollectionPage':'CreativeWork'))fail('incorrect structured data');
  }catch{fail('invalid JSON-LD')}
  const image=path.join(root,'social',page.slug+'.png');
  if(!fs.existsSync(image))fail('missing social preview');

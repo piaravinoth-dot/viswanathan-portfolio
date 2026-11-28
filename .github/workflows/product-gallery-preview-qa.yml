@@ -1,0 +1,52 @@
+name: Product Gallery Preview QA
+on:
+  push:
+    branches: [feature/product-design-gallery]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'public/**'
+      - 'vercel.json'
+      - '.github/workflows/product-gallery-preview-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: product-gallery-preview-qa
+  cancel-in-progress: true
+jobs:
+  gallery-browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install project and test dependencies
+        run: |
+          npm ci --no-audit
+          npm install --no-save --ignore-scripts playwright axe-core
+          npx playwright install --with-deps chromium
+      - name: Typecheck, build and SEO QA
+        run: npm run build
+      - name: Serve exact prerendered route output
+        run: |
+          node scripts/qa-serve-products.mjs >/tmp/product-gallery-qa.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/products >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/product-gallery-qa.log
+          exit 1
+      - name: Verify gallery interactions, mobile layouts and accessibility
+        run: node scripts/qa-products.mjs
+      - name: Store gallery screenshots and axe findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: product-gallery-qa
+          path: qa-products/
+          if-no-files-found: ignore

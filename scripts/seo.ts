@@ -13,12 +13,12 @@ function metadata(html: string, page: typeof pages[number]) {
   const schema = page.path === "/" ? {
     "@context":"https://schema.org", "@type":"ProfilePage", "url":url,
     "mainEntity":{"@type":"Person","name":"Viswanathan G","url":origin,"@id":origin+"/#person","description":"Art Director and Creative Lead working across brand, visual design and interactive experiences, with AI-assisted development","sameAs":["https://www.linkedin.com/in/viswanathang-gd9969","https://github.com/piaravinoth-dot"]}
-  } : {"@context":"https://schema.org","@type":"CreativeWork","name":page.title.split(" — ")[0],"description":page.description,"url":url,"image":image,"author":{"@type":"Person","name":"Viswanathan G","url":origin,"@id":origin+"/#person"}};
+  } : {"@context":"https://schema.org","@type":page.path==="/products"?"CollectionPage":"CreativeWork","name":page.title.split(" — ")[0],"description":page.description,"url":url,"image":image,"author":{"@type":"Person","name":"Viswanathan G","url":origin,"@id":origin+"/#person"}};
   const block = `<!--seo:start-->
 ${heroPreload}
 <link rel="canonical" href="${url}" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta property="og:type" content="${page.path === "/" ? "website" : "article"}" />
+<meta property="og:type" content="${page.path === "/" || page.path === "/products" ? "website" : "article"}" />
 <meta property="og:site_name" content="Viswanathan G — Design Portfolio" />
 <meta property="og:title" content="${escapeHtml(page.title)}" />
 <meta property="og:description" content="${escapeHtml(page.description)}" />
@@ -66,7 +66,7 @@ export function portfolioSeo(): Plugin {
         const routeComponent:Record<string,string>={
           portfolio:"MainContainer", "ai-design-studio":"AIDesignStudioCaseStudy", "content-studio":"ContentStudioCaseStudy",
           "social-media-intelligence":"SocialIntelligenceCaseStudy", "content-tracker":"ContentTrackerCaseStudy",
-          splitmate:"SplitMateCaseStudy", "clip-studio":"ClipStudioCaseStudy"
+          splitmate:"SplitMateCaseStudy", "clip-studio":"ClipStudioCaseStudy", products:"ProductsPage"
         };
         for(const page of pages){
           const htmlPath=path.join(outputDir,page.path==="/"?"index.html":`case-study-pages/${page.slug}.html`);
@@ -80,7 +80,7 @@ export function portfolioSeo(): Plugin {
           html=html.replace("</head>",links+"\n</head>");
           await fs.writeFile(htmlPath,html);
         }
-        console.log("Prerendered visible content and route CSS for all 11 pages.");
+        console.log(`Prerendered visible content and route CSS for all ${pages.length} pages.`);
       }finally{await server.close();}
     }
   };
