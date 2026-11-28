@@ -1,29 +1,29 @@
 # Product gallery media and release gate
 
-This is a feature-branch development preview. Original screenshots have been verified visually and optimized into WebP. Do not merge until the full imagery and visual approval gates are met. No generated or invented product UI is used.
+Feature-branch development preview. 12 of 14 products now have original source captures (including public entry screens, QA demo screens, and a local prototype); two still lack verified application captures. No invented UI or fabricated metrics. The owner must approve the visual preview before any production merge.
 
 - AI Design Studio: Original application workspace screenshot
 - Content Studio: Original news workspace capture
-- Social Media Intelligence: Original analytics workspace; account names, dates and operational metrics redacted for public portfolio use.
-- Content Tracker: Existing case-study cover — interface/gameplay capture pending.
+- Social Media Intelligence: Original analytics workspace · operational data redacted
+- Content Tracker: Existing case-study cover — actual application capture pending.
 - SplitMate: Original public sign-in screen (workspace capture pending)
 - Clip Studio: Original product website (Windows app capture pending)
 - Speak & Send: Original mobile web application screenshot
-- Balaganesh Jewellers: Original showroom catalogue photograph — interface/gameplay capture pending.
-- CampusHire: Original CampusHire app mark — interface/gameplay capture pending.
-- Telugu Caption Studio: No verified media available — interface/gameplay capture pending.
-- Maata: No verified media available — interface/gameplay capture pending.
+- Balaganesh Jewellers: Original Android customer-app catalogue · website capture pending
+- CampusHire: Original QA demo dashboard · sample data
+- Telugu Caption Studio: Original public welcome screen · workspace capture pending
+- Maata: No verified media available — actual application capture pending.
 - Digital Jathagam Studio: Original local prototype and sample report preview
 - Vasool Babu Birthday: Original game entry screen (gameplay capture pending)
-- Praja Parugu: No verified media available — interface/gameplay capture pending.
+- Praja Parugu: Original 3D development-build entry screen · gameplay capture pending
 
-## Provenance
-- AI Design Studio, Speak & Send, SplitMate, Clip Studio public site and Vasool Babu game entry: exact reviewed public browser captures from [GitHub Actions run 46110200585](https://github.com/piaravinoth-dot/viswanathan-portfolio/actions/runs/46110200585), optimized without altering their contents. The user-approved local Digital Jathagam Studio demo was rendered offline without entering personal information.
-- Content Studio: original screenshot already in the portfolio repository.
-- Balaganesh Jewellers: original catalogue image; CampusHire: original app mark; existing case study covers for other pending projects. Private/internal projects require safe, sanitized screenshots.
-- All imported WebP filenames include their verified Git blob SHA prefix for cache stability.
+## Provenance and restrictions
+- AI Design Studio, Speak & Send, SplitMate, Clip Studio public site and Vasool Babu game entry: reviewed public browser captures from [run 46110200585](https://github.com/piaravinoth-dot/viswanathan-portfolio/actions/runs/46110200585).
+- Telugu Caption Studio and Praja Parugu: original public welcome/development entry screens from [run 46110895622](https://github.com/piaravinoth-dot/viswanathan-portfolio/actions/runs/46110895622). No name submitted or account opened. The Vasool gameplay control timed out; its existing title-screen capture remains accurately labelled.
+- CampusHire: original QA demo dashboard from its visual-review artifact, with sample names; no real candidate contact information visible. Balaganesh Jewellers: original Android emulator catalogue capture from the customer-app checks artifact; the private website remains uncaptured.
+- Social Media Intelligence: original saved workspace screenshot with account identity, dates, and operational metrics opaquely redacted. Digital Jathagam Studio: original local prototype rendered offline, no personal details entered. Content Studio: original existing repository screenshot.
+- Maata returned HTTP 401; no attempt was made to bypass access restrictions. Content Tracker retains its existing case-study cover until a safe original interface capture is available. The private app workspace, Windows app, private jewellery website, and active game scenes still need corresponding captures where the entry screen is currently used.
+- All new WebP files have verified Git blob hashes and hash-suffixed filenames. Public source captures use unauthenticated browser contexts only. No private dashboard or credentials have been published.
 
-## Verification
-Run the branch-only Product Gallery Preview QA workflow: production typecheck, build, SEO validation, browser testing at 320/390/768/1440px, accessibility audit, filters and local image decoding. The capture workflow never signs in or submits data. The temporary media export workflow is removed; screenshots have been transferred directly through the GitHub connector.
-
-The Social Media Intelligence image is based on a previously saved original dashboard capture, with opaque privacy redactions. No synthetic metrics were added.
+## QA
+Run the Product Gallery Preview QA workflow: build, SEO, browser and WCAG audit at 320/390/768/1440px, category filters, keyboard skip, image decoding and homepage carousel preservation. Keep PR #22 draft until capture gaps and owner approval are resolved.

@@ -140,10 +140,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": false,
     "accent": "#d0b28b",
     "media": {
-      "cover": "/portfolio-media/products/bgj-catalogue-b01.webp",
-      "alt": "Balaganesh Jewellers — Original showroom catalogue photograph",
-      "label": "Original showroom catalogue photograph",
-      "source": "asset"
+      "cover": "/portfolio-media/products/balaganesh-jewellers-a90bd11cfe81.webp",
+      "alt": "Balaganesh Jewellers — Original Android customer-app catalogue · website capture pending",
+      "label": "Original Android customer-app catalogue · website capture pending",
+      "source": "screenshot",
+      "orientation": "portrait",
+      "needsCapture": true
     }
   },
   {
@@ -156,10 +158,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": false,
     "accent": "#9ab6d7",
     "media": {
-      "cover": "/portfolio-media/products/campushire-icon.svg",
-      "alt": "CampusHire — Original CampusHire app mark",
-      "label": "Original CampusHire app mark",
-      "source": "asset"
+      "cover": "/portfolio-media/products/campushire-246f61a67ef5.webp",
+      "alt": "CampusHire — Original QA demo dashboard · sample data",
+      "label": "Original QA demo dashboard · sample data",
+      "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": false
     }
   },
   {
@@ -171,7 +175,14 @@ export const portfolioProducts:PortfolioProduct[]=[
     "status": "Prototype",
     "featured": false,
     "accent": "#bda5d5",
-    "media": null
+    "media": {
+      "cover": "/portfolio-media/products/telugu-caption-studio-05afe98478e6.webp",
+      "alt": "Telugu Caption Studio — Original public welcome screen · workspace capture pending",
+      "label": "Original public welcome screen · workspace capture pending",
+      "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": true
+    }
   },
   {
     "slug": "maata",
@@ -229,6 +240,13 @@ export const portfolioProducts:PortfolioProduct[]=[
     "status": "In development",
     "featured": false,
     "accent": "#9ab6d7",
-    "media": null
+    "media": {
+      "cover": "/portfolio-media/products/praja-parugu-7a9781e26fad.webp",
+      "alt": "Praja Parugu — Original 3D development-build entry screen · gameplay capture pending",
+      "label": "Original 3D development-build entry screen · gameplay capture pending",
+      "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": true
+    }
   }
 ];
