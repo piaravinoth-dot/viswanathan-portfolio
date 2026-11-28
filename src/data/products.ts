@@ -34,14 +34,14 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": true,
     "accent": "#a7c4aa",
     "media": {
-      "cover": "/portfolio-media/products/content-studio-redacted-5ee769d76d4b.webp",
-      "alt": "Content Studio news workspace with report filters and article cards, account identity redacted",
+      "cover": "/portfolio-media/products/content-studio-redacted-c35be031213a.webp",
+      "alt": "Content Studio News workspace header, sidebar and four regional tabs; account identity redacted",
       "label": "Original news workspace · account identity redacted",
       "source": "screenshot",
       "orientation": "landscape",
       "needsCapture": false,
       "width": 1348,
-      "height": 926
+      "height": 390
     },
     "caseStudyUrl": "/work/content-studio"
   },
