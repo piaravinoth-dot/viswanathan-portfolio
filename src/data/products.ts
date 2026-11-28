@@ -1,6 +1,6 @@
 export const productCategories=["AI & Creative Tools","Productivity & Intelligence","Web & Mobile","Games"] as const;
 export type ProductCategory=typeof productCategories[number];
-export type PortfolioProduct={slug:string;name:string;category:ProductCategory;kind:string;description:string;status:string;featured:boolean;accent:string;media:{cover:string;alt:string;label:string;source:"screenshot"|"illustration"|"cover"|"asset"}|null;caseStudyUrl?:string};
+export type PortfolioProduct={slug:string;name:string;category:ProductCategory;kind:string;description:string;status:string;featured:boolean;accent:string;media:{cover:string;alt:string;label:string;source:"screenshot"|"illustration"|"cover"|"asset";orientation?:"portrait"|"landscape";needsCapture?:boolean}|null;caseStudyUrl?:string};
 export const portfolioProducts:PortfolioProduct[]=[
   {
     "slug": "ai-design-studio",
@@ -12,10 +12,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": true,
     "accent": "#bda5d5",
     "media": {
-      "cover": "/portfolio-media/ai-studio-workspace-82af406d5583.svg",
-      "alt": "AI Design Studio — Existing workspace illustration",
-      "label": "Existing workspace illustration",
-      "source": "illustration"
+      "cover": "/portfolio-media/products/ai-design-studio-ec8d4986832e.webp",
+      "alt": "AI Design Studio — Original application workspace screenshot",
+      "label": "Original application workspace screenshot",
+      "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": false
     },
     "caseStudyUrl": "/work/ai-design-studio"
   },
@@ -80,10 +82,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": true,
     "accent": "#b2cfc1",
     "media": {
-      "cover": "/social/splitmate.png",
-      "alt": "SplitMate — Existing case-study cover",
-      "label": "Existing case-study cover",
-      "source": "cover"
+      "cover": "/portfolio-media/products/splitmate-c9a44627ee58.webp",
+      "alt": "SplitMate — Original public sign-in screen (workspace capture pending)",
+      "label": "Original public sign-in screen (workspace capture pending)",
+      "source": "screenshot",
+      "orientation": "portrait",
+      "needsCapture": true
     },
     "caseStudyUrl": "/work/splitmate"
   },
@@ -97,10 +101,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": true,
     "accent": "#e6b8a3",
     "media": {
-      "cover": "/social/clip-studio.png",
-      "alt": "Clip Studio — Existing case-study cover",
-      "label": "Existing case-study cover",
-      "source": "cover"
+      "cover": "/portfolio-media/products/clip-studio-public-site-2e113395e942.webp",
+      "alt": "Clip Studio — Original product website (Windows app capture pending)",
+      "label": "Original product website (Windows app capture pending)",
+      "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": true
     },
     "caseStudyUrl": "/work/clip-studio"
   },
@@ -113,7 +119,14 @@ export const portfolioProducts:PortfolioProduct[]=[
     "status": "In testing",
     "featured": false,
     "accent": "#a7c4aa",
-    "media": null
+    "media": {
+      "cover": "/portfolio-media/products/speak-and-send-39d60e7bd7ba.webp",
+      "alt": "Speak & Send — Original mobile web application screenshot",
+      "label": "Original mobile web application screenshot",
+      "source": "screenshot",
+      "orientation": "portrait",
+      "needsCapture": false
+    }
   },
   {
     "slug": "balaganesh-jewellers",
@@ -178,7 +191,14 @@ export const portfolioProducts:PortfolioProduct[]=[
     "status": "Prototype",
     "featured": false,
     "accent": "#d0b28b",
-    "media": null
+    "media": {
+      "cover": "/portfolio-media/products/digital-jathagam-studio-9a1d094ffbe8.webp",
+      "alt": "Digital Jathagam Studio — Original local prototype and sample report preview",
+      "label": "Original local prototype and sample report preview",
+      "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": false
+    }
   },
   {
     "slug": "vasool-babu-birthday",
@@ -190,10 +210,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": false,
     "accent": "#d7ab95",
     "media": {
-      "cover": "/portfolio-media/products/vasool-babu-site-poster.webp",
-      "alt": "Vasool Babu Birthday — Original project landing-page video poster (not gameplay)",
-      "label": "Original project landing-page video poster (not gameplay)",
-      "source": "asset"
+      "cover": "/portfolio-media/products/vasool-babu-game-51042f96bcc0.webp",
+      "alt": "Vasool Babu Birthday — Original game entry screen (gameplay capture pending)",
+      "label": "Original game entry screen (gameplay capture pending)",
+      "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": true
     }
   },
   {

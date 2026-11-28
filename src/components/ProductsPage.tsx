@@ -9,7 +9,7 @@ type Filter="All products"|ProductCategory;
 function ProductEntry({product,index}:{product:PortfolioProduct;index:number}){
   const visual=product.media;
   return <article className={`pg-entry${!visual?" pg-entry-pending":""}${product.featured?" pg-entry-featured":""}`} style={{"--pg-tone":product.accent} as React.CSSProperties}>
-    {visual&&<figure className={`pg-visual pg-visual-${visual.source}`}>
+    {visual&&<figure className={`pg-visual pg-visual-${visual.source}${visual.orientation==="portrait"?" pg-visual-mobile":""}`}>
       <img src={visual.cover} alt={visual.alt} loading={index===0?"eager":"lazy"} decoding="async" fetchPriority={index===0?"high":"auto"}/>
       <figcaption>{visual.label}</figcaption>
     </figure>}
@@ -20,7 +20,7 @@ function ProductEntry({product,index}:{product:PortfolioProduct;index:number}){
       <p className="pg-description">{product.description}</p>
       {product.caseStudyUrl?<a className="pg-case-link" href={product.caseStudyUrl}>View case study <MdArrowOutward aria-hidden="true"/></a>:null}
       {!visual&&<span className="pg-media-note">Product imagery pending</span>}
-      {visual&&visual.source!=="screenshot"&&<span className="pg-media-note">Interface capture pending</span>}
+      {visual&&(visual.source!=="screenshot"||visual.needsCapture)&&<span className="pg-media-note">Interface capture pending</span>}
     </div>
   </article>;
 }
