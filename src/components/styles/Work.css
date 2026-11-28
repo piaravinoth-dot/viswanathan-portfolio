@@ -423,3 +423,22 @@ html,body,#root{max-width:100%;overflow-x:clip}
 
 /* The phone image viewer keeps full-size tap areas for its close and arrow controls. */
 @media(max-width:760px){.art-lightbox button{width:44px;height:44px}.art-lightbox{padding-inline:52px}}
+
+/* Additional products: editorial index, separate from the six featured case studies. */
+.more-products{background:#f1efe8;color:#171b20;margin:clamp(32px,5vw,72px) 0 0;padding:clamp(20px,3vw,40px)}
+.more-products-eyebrow{color:#a24e36;font-size:11px;font-weight:600;letter-spacing:.15em;margin:0 0 12px}
+.more-products h3{font-size:clamp(26px,3vw,44px);line-height:1.1;letter-spacing:-.045em;font-weight:500;margin:0 0 28px}
+.more-products-list{counter-reset:more-products;list-style:none;padding:0;margin:0}
+.more-products-list li{counter-increment:more-products;display:grid;grid-template-columns:2ch minmax(0,1.15fr) minmax(0,2fr) minmax(0,1.05fr) minmax(0,.85fr);grid-template-areas:"number name description kind status";gap:16px;align-items:baseline;border-top:1px solid #171b2030;padding:20px 0}
+.more-products-list li::before{content:counter(more-products,decimal-leading-zero);grid-area:number;color:#a24e36;font-size:12px;font-variant-numeric:tabular-nums}
+.more-products-name{grid-area:name;font-weight:600;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.more-products-description{grid-area:description;margin:0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.more-products-kind{grid-area:kind;font-size:13px;line-height:1.5;color:#565c62;overflow-wrap:anywhere}
+.more-products-status{grid-area:status;color:#a24e36;font-size:12px;font-weight:600;line-height:1.4;text-align:right;overflow-wrap:anywhere}
+@media(max-width:900px){
+  .more-products{padding:20px 0}
+  .more-products-list li{grid-template-columns:2ch minmax(0,1fr) minmax(0,auto);grid-template-areas:"number name status" ". description description" ". kind kind";gap:8px 12px;padding:16px 0}
+  .more-products-name{font-size:16px}
+  .more-products-description{font-size:14px}
+  .more-products-status{max-width:100px}
+}
