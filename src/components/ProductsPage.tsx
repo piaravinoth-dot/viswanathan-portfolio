@@ -36,7 +36,7 @@ export default function ProductsPage(){
   const visible=portfolioProducts.filter(product=>filter==="All products"||product.category===filter);
   return <div className="product-gallery-page">
     <a className="pg-skip" href="#pg-main">Skip to main content</a>
-    <header className="pg-nav"><div className="pg-nav-inner"><a className="pg-monogram" href="/" aria-label="Viswanathan G, portfolio home">VG</a><nav aria-label="Main navigation"><a href="/#about">About</a><a href="/#political-space">Work</a><a href="/products" aria-current="page">Products</a><a href="/#contact">Contact</a></nav></div></header>
+    <header className="pg-nav"><div className="pg-nav-inner"><a className="pg-monogram" href="/" aria-label="VG — Viswanathan G, portfolio home">VG</a><nav aria-label="Main navigation"><a href="/#about">About</a><a href="/#political-space">Work</a><a href="/products" aria-current="page">Products</a><a href="/#contact">Contact</a></nav></div></header>
     <main id="pg-main" className="pg-main" tabIndex={-1}>
       <section className="pg-hero">
         <a className="pg-back" href="/#products"><MdArrowBack aria-hidden="true"/> Back to portfolio</a>

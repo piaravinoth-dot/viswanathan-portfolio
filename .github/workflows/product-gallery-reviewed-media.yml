@@ -1,0 +1,59 @@
+name: Reviewed public media transfer
+on:
+  push:
+    branches: [feature/product-design-gallery]
+    paths: ['.github/workflows/product-gallery-reviewed-media.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reviewed-asset:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: ai-design-studio
+            file: ai-design-studio.png
+            sha: 2cfb40543c936d0e2395bc064ca17032787c9198e1c6e27a353c542e15639b8f
+          - slug: speak-and-send
+            file: speak-and-send.png
+            sha: a4350e089386b5441aacf9aabfe041091eb94afd1388ef3495a6cec6546a88e5
+          - slug: splitmate
+            file: splitmate.png
+            sha: b1e4eeb8bf2157817953cf6e06fd9223b4217258ff55017625113f8e56bb9063
+          - slug: clip-studio-public-site
+            file: clip-studio-public-site.png
+            sha: 52b2cee5d19422c5aba7045ff027930fd2f87035ff3352ff3c24567eb1b19aaf
+          - slug: vasool-babu-game
+            file: vasool-babu-game.png
+            sha: e262da69c8569633bea48a17169dc85fe89eaac62fe190c524469cef3654fd99
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: public-product-capture-candidates
+          path: reviewed
+          run-id: 46110200585
+          github-token: ${{ github.token }}
+      - name: Optimize and export only the visually reviewed public capture
+        env:
+          ASSET_SLUG: ${{ matrix.slug }}
+          ASSET_FILE: ${{ matrix.file }}
+          ASSET_SHA256: ${{ matrix.sha }}
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import os, hashlib, base64, io, pathlib, textwrap
+          from PIL import Image
+          slug=os.environ['ASSET_SLUG']
+          source=pathlib.Path('reviewed',os.environ['ASSET_FILE']).read_bytes()
+          assert hashlib.sha256(source).hexdigest()==os.environ['ASSET_SHA256']
+          im=Image.open(io.BytesIO(source)).convert('RGB')
+          buf=io.BytesIO()
+          im.save(buf,format='WEBP',quality=86,method=6)
+          data=buf.getvalue()
+          print('REVIEWED_MEDIA_SHA '+slug+' '+hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest())
+          for i,line in enumerate(textwrap.wrap(base64.b64encode(data).decode(),4096)):
+              print('REVIEWED_MEDIA_PART '+slug+' '+str(i)+' '+line)
+          PY
