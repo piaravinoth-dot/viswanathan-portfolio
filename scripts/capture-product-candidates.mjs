@@ -9,7 +9,10 @@ const targets=[
  ['splitmate','https://splitmate-v1-vg.floot.app/',430,932],
  ['clip-studio-public-site','https://clip-studio-app.pages.dev/',1440,900],
  ['vasool-babu-public-site','https://revanthreddybirthday.netlify.app/',1440,900],
- ['vasool-babu-game','https://revanthreddybirthday.netlify.app/game.html',1440,900]
+ ['vasool-babu-game','https://revanthreddybirthday.netlify.app/game.html',1440,900],
+ ['maata','https://maata-learn.vimad.chatgpt.site/',430,932],
+ ['telugu-caption-studio','https://telugu-caption-studio.vimad.chatgpt.site/',1440,900],
+ ['praja-parugu','https://praja-parugu-review.vercel.app/',1440,900]
 ];
 const browser=await chromium.launch();
 const results=[];
@@ -27,6 +30,25 @@ try{
    const file=slug+'.webp';
    await page.screenshot({path:output+'/'+slug+'.png',animations:'disabled',timeout:15000});
    results.push({slug,source:url,status:'captured-for-review',file:slug+'.png',title:await page.title()});
+   // The public game route has a separate local play control. Do not fill or submit invitation forms.
+   if(slug==='vasool-babu-game'){
+    try{
+     let started=false;
+     for(const frame of page.frames()){
+      const start=frame.getByRole('button',{name:/enter the birthday party/i}).or(frame.getByRole('link',{name:/enter the birthday party/i})).first();
+      if(await start.count()&&await start.isVisible()){
+       const tag=await start.evaluate(el=>({tag:el.tagName,type:el.getAttribute('type'),insideForm:!!el.closest('form'),href:el.getAttribute('href')}));
+       if(tag.insideForm||tag.type==='submit')continue;
+       if(tag.href&&new URL(tag.href,page.url()).origin!==new URL(url).origin)continue;
+       await start.click({timeout:6000});started=true;break;
+      }
+     }
+     if(!started)throw Error('Safe local play control unavailable');
+     await page.waitForTimeout(3500);
+     await page.screenshot({path:output+'/vasool-babu-gameplay.png',animations:'disabled',timeout:15000});
+     results.push({slug:'vasool-babu-gameplay',source:url,status:'captured-for-review',file:'vasool-babu-gameplay.png',title:await page.title()});
+    }catch(error){results.push({slug:'vasool-babu-gameplay',status:'blocked',reason:String(error).slice(0,200)})}
+   }
   }catch(error){results.push({slug,source:url,status:'blocked',reason:String(error).slice(0,200)})}
   finally{await context.close()}
  }

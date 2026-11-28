@@ -4,7 +4,7 @@ This is a feature-branch development preview. Original screenshots have been ver
 
 - AI Design Studio: Original application workspace screenshot
 - Content Studio: Original news workspace capture
-- Social Media Intelligence: Existing case-study cover — interface/gameplay capture pending.
+- Social Media Intelligence: Original analytics workspace; account names, dates and operational metrics redacted for public portfolio use.
 - Content Tracker: Existing case-study cover — interface/gameplay capture pending.
 - SplitMate: Original public sign-in screen (workspace capture pending)
 - Clip Studio: Original product website (Windows app capture pending)
@@ -25,3 +25,5 @@ This is a feature-branch development preview. Original screenshots have been ver
 
 ## Verification
 Run the branch-only Product Gallery Preview QA workflow: production typecheck, build, SEO validation, browser testing at 320/390/768/1440px, accessibility audit, filters and local image decoding. The capture workflow never signs in or submits data. The temporary media export workflow is removed; screenshots have been transferred directly through the GitHub connector.
+
+The Social Media Intelligence image is based on a previously saved original dashboard capture, with opaque privacy redactions. No synthetic metrics were added.

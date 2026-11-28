@@ -48,10 +48,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": true,
     "accent": "#9ab6d7",
     "media": {
-      "cover": "/social/social-media-intelligence.png",
-      "alt": "Social Media Intelligence — Existing case-study cover",
-      "label": "Existing case-study cover",
-      "source": "cover"
+      "cover": "/portfolio-media/products/social-intelligence-8fb85d49973a.webp",
+      "alt": "Social Media Intelligence — original dashboard screenshot with operational data redacted",
+      "label": "Original analytics workspace · operational data redacted",
+      "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": false
     },
     "caseStudyUrl": "/work/social-media-intelligence"
   },
