@@ -38,8 +38,8 @@ try{
    if(!response?.ok()||new URL(page.url()).origin!==new URL(url).origin)throw Error('Public game unavailable');
    await page.locator('canvas').first().waitFor({state:'visible',timeout:45000});
    if(slug==='vasool-babu'){
-    const skip=page.locator('#skipBtn');if(await skip.isVisible())await skip.click({timeout:10000});
-    const start=page.locator('#startBtn');if(await start.isVisible())await start.click({timeout:10000});
+    const skip=page.locator('#skipBtn');if(await skip.isVisible())await skip.evaluate(el=>{if(el instanceof HTMLButtonElement&&el.id==='skipBtn'&&!el.disabled)el.click()});
+    const start=page.locator('#startBtn');if(await start.isVisible())await start.evaluate(el=>{if(el instanceof HTMLButtonElement&&el.id==='startBtn'&&!el.disabled)el.click()});
     await page.locator('#loading').waitFor({state:'hidden',timeout:30000});
     await page.waitForTimeout(8000);
     await page.keyboard.down('w');await page.waitForTimeout(1500);await page.keyboard.up('w');
