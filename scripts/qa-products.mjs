@@ -26,9 +26,11 @@ try{
    await page.getByRole('button',{name,exact:true}).click();assert.equal(await page.locator('.pg-entry').count(),count);
   }
   assert.equal(await page.getByText('Screens coming soon',{exact:true}).count(),1);
+  assert.equal(await page.getByText('Gameplay screens coming soon',{exact:true}).count(),1);
+  assert.equal(await page.locator('.pg-gameplay img').count(),2);
   const metadata=await page.locator('.pg-visual img').evaluateAll(imgs=>imgs.map(img=>({src:img.getAttribute('src'),alt:img.alt,width:img.getAttribute('width'),height:img.getAttribute('height'),loading:img.getAttribute('loading')})));
-  assert.ok(metadata.every((x,i)=>x.alt.trim()&&Number(x.width)>0&&Number(x.height)>0&&(i===0?x.loading==='eager':x.loading==='lazy')));
-  await page.locator('.pg-visual img').evaluateAll(async images=>{await Promise.all(images.map(async img=>{img.loading='eager';await img.decode()}))});
+  assert.ok(metadata.every((x,i)=>/\.(webp|avif)$/i.test(x.src)&&x.alt.trim()&&Number(x.width)>0&&Number(x.height)>0&&(i===0?x.loading==='eager':x.loading==='lazy')));
+  await page.locator('.pg-visual img').evaluateAll(async images=>{await Promise.all(images.map(async img=>{img.loading='eager';await img.decode();if(img.naturalWidth!==Number(img.getAttribute('width'))||img.naturalHeight!==Number(img.getAttribute('height')))throw Error('Intrinsic size mismatch: '+img.getAttribute('src'))}))});
   assert.deepEqual(errors,[]);
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
   const audit=await page.evaluate(async()=>await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));

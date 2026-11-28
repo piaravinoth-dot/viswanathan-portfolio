@@ -50,27 +50,3 @@ jobs:
           name: product-gallery-qa
           path: qa-products/
           if-no-files-found: ignore
-  public-product-captures:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: Install browser
-        run: |
-          npm ci --no-audit
-          npm install --no-save --ignore-scripts playwright
-          npx playwright install --with-deps chromium
-      - name: Capture known public product entry points without authentication
-        run: node scripts/capture-gallery-final.mjs
-      - name: Store capture candidates for review, never publish automatically
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: public-product-capture-candidates
-          path: qa-product-candidates/
-          if-no-files-found: ignore

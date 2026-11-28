@@ -23,6 +23,7 @@ function ProductEntry({product,index}:{product:PortfolioProduct;index:number}){
       <p className="pg-kind">{product.kind}</p>
       <p className="pg-description">{product.description}</p>
       {product.caseStudyUrl?<a className="pg-case-link" href={product.caseStudyUrl}>View case study <MdArrowOutward aria-hidden="true"/></a>:null}
+      {product.slug==="vasool-babu-birthday"&&<span className="pg-media-note">Gameplay screens coming soon</span>}
       {visual&&(visual.source!=="screenshot"||visual.needsCapture)&&<span className="pg-media-note">Interface capture pending</span>}
     </div>
   </article>;

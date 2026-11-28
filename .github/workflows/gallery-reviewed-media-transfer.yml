@@ -5,42 +5,30 @@ on:
     paths: ['.github/workflows/gallery-reviewed-media-transfer.yml']
 permissions:
   contents: read
-  actions: read
 jobs:
-  reviewed-media:
+  convert-existing-cover:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - slug: campushire-redacted
-            sha: 8848c87bd3c85fceb2c3d5cbd9117f428aeb3f6da2f668168b1d26f31c53d5aa
-          - slug: content-studio-redacted
-            sha: 47a418500e199fc6ff1a2ea7e46a506b801d713c7d6f25f65abf1eef5da39c16
-          - slug: praja-parugu-gameplay-01
-            sha: 09b5df792436dbb043914e8516c7ae118ab1c3940ddb10f0eac98b983488a164
-          - slug: praja-parugu-gameplay-02
-            sha: 9a469b55c0d7682ac025a60b56049b09c4216e73e8090692468f4c9dd9e44116
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: public-product-capture-candidates
-          path: reviewed
-          run-id: 46115494104
-          github-token: ${{ github.token }}
-      - name: Export hash-verified reviewed WebP only
-        env:
-          ASSET_SLUG: ${{ matrix.slug }}
-          ASSET_SHA: ${{ matrix.sha }}
+          persist-credentials: false
+      - name: Convert existing Content Tracker cover without installing dependencies
         run: |
+          if command -v convert >/dev/null 2>&1; then
+            convert public/social/content-tracker.png -strip -quality 90 /tmp/content-tracker-cover.webp
+          elif command -v magick >/dev/null 2>&1; then
+            magick public/social/content-tracker.png -strip -quality 90 /tmp/content-tracker-cover.webp
+          elif command -v ffmpeg >/dev/null 2>&1; then
+            ffmpeg -v error -i public/social/content-tracker.png -c:v libwebp -quality 90 /tmp/content-tracker-cover.webp
+          else
+            exit 1
+          fi
           python - <<'PY'
-          import os, pathlib, hashlib, base64, textwrap
-          slug=os.environ['ASSET_SLUG']
-          data=pathlib.Path('reviewed',slug+'.webp').read_bytes()
-          assert hashlib.sha256(data).hexdigest()==os.environ['ASSET_SHA']
+          import pathlib, hashlib, base64, textwrap
+          data=pathlib.Path('/tmp/content-tracker-cover.webp').read_bytes()
           assert data[:4]==b'RIFF' and data[8:12]==b'WEBP' and len(data)<250000
-          print('REVIEWED_MEDIA_SHA '+slug+' '+hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest())
+          print('REVIEWED_MEDIA_SHA content-tracker-cover '+hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest())
           for i,line in enumerate(textwrap.wrap(base64.b64encode(data).decode(),4096)):
-              print('REVIEWED_MEDIA_PART '+slug+' '+str(i)+' '+line)
+              print('REVIEWED_MEDIA_PART content-tracker-cover '+str(i)+' '+line)
           PY

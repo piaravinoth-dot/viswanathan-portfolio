@@ -34,10 +34,12 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": true,
     "accent": "#a7c4aa",
     "media": {
-      "cover": "/evidence/content-studio/news-20261021.jpg",
-      "alt": "Content Studio — Original news workspace capture",
-      "label": "Original news workspace capture",
+      "cover": "/portfolio-media/products/content-studio-redacted-5ee769d76d4b.webp",
+      "alt": "Content Studio news workspace with report filters and article cards, account identity redacted",
+      "label": "Original news workspace · account identity redacted",
       "source": "screenshot",
+      "orientation": "landscape",
+      "needsCapture": false,
       "width": 1348,
       "height": 926
     },
@@ -168,9 +170,9 @@ export const portfolioProducts:PortfolioProduct[]=[
     "featured": false,
     "accent": "#9ab6d7",
     "media": {
-      "cover": "/portfolio-media/products/campushire-246f61a67ef5.webp",
-      "alt": "CampusHire — Original QA demo dashboard · sample data",
-      "label": "Original QA demo dashboard · sample data",
+      "cover": "/portfolio-media/products/campushire-redacted-ea0ca1077b20.webp",
+      "alt": "CampusHire QA dashboard with recruitment overview and candidate details redacted",
+      "label": "Original QA dashboard · candidate details redacted",
       "source": "screenshot",
       "orientation": "landscape",
       "needsCapture": false,
@@ -240,11 +242,11 @@ export const portfolioProducts:PortfolioProduct[]=[
     "accent": "#d7ab95",
     "media": {
       "cover": "/portfolio-media/products/vasool-babu-game-51042f96bcc0.webp",
-      "alt": "Vasool Babu Birthday — Original game entry screen (gameplay capture pending)",
-      "label": "Original game entry screen (gameplay capture pending)",
+      "alt": "Vasool Babu Birthday game entry screen showing the cake-mountain challenge",
+      "label": "Original game entry screen",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": true,
+      "needsCapture": false,
       "width": 1440,
       "height": 900
     }
@@ -260,13 +262,35 @@ export const portfolioProducts:PortfolioProduct[]=[
     "accent": "#9ab6d7",
     "media": {
       "cover": "/portfolio-media/products/praja-parugu-7a9781e26fad.webp",
-      "alt": "Praja Parugu — Original 3D development-build entry screen · gameplay capture pending",
-      "label": "Original 3D development-build entry screen · gameplay capture pending",
+      "alt": "Praja Parugu development build showing the Telugu start screen over the 3D village scene",
+      "label": "Original 3D development-build entry screen",
       "source": "screenshot",
       "orientation": "landscape",
-      "needsCapture": true,
+      "needsCapture": false,
       "width": 1440,
       "height": 900
-    }
+    },
+    "gameplay": [
+      {
+        "cover": "/portfolio-media/products/praja-parugu-gameplay-01-e39fa2474e63.webp",
+        "alt": "Praja Parugu runner in the actual 3D village gameplay scene",
+        "label": "Original gameplay · running scene",
+        "source": "screenshot",
+        "orientation": "landscape",
+        "needsCapture": false,
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "cover": "/portfolio-media/products/praja-parugu-gameplay-02-0ba1b3554dc1.webp",
+        "alt": "Praja Parugu player jumping during actual 3D gameplay",
+        "label": "Original gameplay · jumping scene",
+        "source": "screenshot",
+        "orientation": "landscape",
+        "needsCapture": false,
+        "width": 1440,
+        "height": 900
+      }
+    ]
   }
 ];
