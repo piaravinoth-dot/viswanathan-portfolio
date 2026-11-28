@@ -51,6 +51,6 @@ const MainContainer=({children}:PropsWithChildren)=>{
     window.addEventListener("resize",resize);
     return()=>{disposed=true;window.clearTimeout(timer);window.removeEventListener("resize",resize);setSplitText(true);};
   },[isLoading]);
-  return <div className="container-main" ref={motionRef}><Cursor/><Navbar/><SocialIcons/>{isDesktopView&&children}<div id="smooth-wrapper"><div id="smooth-content"><div className="container-main"><Landing>{!isDesktopView&&children}</Landing><About/><PoliticalSpace/><Work/><WhatIDo/><ToolsOrbit/><CareerJourney/><Contact/></div></div></div></div>;
+  return <div className="container-main" ref={motionRef}><a className="home-skip" href="#about" onClick={()=>{const t=document.getElementById("about");if(t){t.setAttribute("tabindex","-1");window.setTimeout(()=>t.focus({preventScroll:true}),750);}}}>Skip to main content</a><Cursor/><Navbar/><SocialIcons/>{isDesktopView&&children}<div id="smooth-wrapper"><div id="smooth-content"><div className="container-main"><Landing>{!isDesktopView&&children}</Landing><About/><PoliticalSpace/><Work/><WhatIDo/><ToolsOrbit/><CareerJourney/><Contact/></div></div></div></div>;
 };
 export default MainContainer;
