@@ -153,5 +153,19 @@
     "background": "#f6ede3",
     "ink": "#242725",
     "accent": "#792943"
+  },
+  {
+    "path": "/products",
+    "slug": "products",
+    "title": "Products — Product Design & Creative Technology | Viswanathan G",
+    "description": "Explore 14 digital products, case studies, independent builds and interactive experiences by Viswanathan G, Art Director and Creative Lead.",
+    "lines": [
+      "Products, made",
+      "to interact."
+    ],
+    "tag": "PRODUCT DESIGN / CREATIVE TECHNOLOGY",
+    "background": "#0b1017",
+    "ink": "#f1efe8",
+    "accent": "#f6a66b"
   }
 ]

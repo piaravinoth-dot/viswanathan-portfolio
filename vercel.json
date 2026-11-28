@@ -46,6 +46,10 @@
     {
       "source": "/journey",
       "destination": "/journey/index.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/case-study-pages/products.html"
     }
   ],
   "headers": [
@@ -156,6 +160,11 @@
     {
       "source": "/case-study-pages/samvidhan.html",
       "destination": "/work/samvidhan",
+      "permanent": true
+    },
+    {
+      "source": "/case-study-pages/products.html",
+      "destination": "/products",
       "permanent": true
     }
   ]

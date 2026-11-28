@@ -1,0 +1,27 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const base=process.env.QA_URL||'http://localhost:4173';
+const browser=await chromium.launch();
+try{
+ for(const width of [390,768,1440]){
+  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
+  const response=await page.goto(base+'/products',{waitUntil:'networkidle'});
+  assert.equal(response?.status(),200);
+  await page.locator('.pg-entry').first().waitFor();
+  assert.equal(await page.locator('.pg-entry').count(),14);
+  assert.equal(await page.locator('.pg-case-link').count(),6);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.keyboard.press('Tab');assert.equal(await page.locator('.pg-skip').evaluate(el=>el===document.activeElement),true);
+  for(const [name,count] of [['AI & Creative Tools',3],['Productivity & Intelligence',6],['Web & Mobile',3],['Games',2],['All products',14]]){
+   await page.getByRole('button',{name,exact:true}).click();assert.equal(await page.locator('.pg-entry').count(),count);
+  }
+  await page.locator('.pg-visual img').evaluateAll(async images=>{await Promise.all(images.map(async img=>{img.loading='eager';await img.decode()}))});
+  assert.deepEqual(errors,[]);
+  await page.screenshot({path:`products-${width}.png`,fullPage:true});
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('.orbit-card').count(),6);assert.equal(await page.locator('.more-products-list').count(),0);
+  assert.equal(await page.locator('.product-gallery-teaser a').getAttribute('href'),'/products');
+  console.log('PASS /products '+width);await page.close();
+ }
+}finally{await browser.close()}

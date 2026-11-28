@@ -13,6 +13,7 @@ const CommunicationCaseStudy = lazy(() => import("./components/CommunicationCase
 
 const CharacterModel = lazy(() => import("./components/Character"));
 const MainContainer = lazy(() => import("./components/MainContainer"));
+const ProductsPage = lazy(() => import("./components/ProductsPage"));
 import { LoadingProvider } from "./context/LoadingProvider";
 
 const canUseHardwareWebGL=()=>{
@@ -96,7 +97,7 @@ const App = ({initialRoute}: {initialRoute?:string}) => {
     setMeta('meta[name="description"]',"description",description);
     setMeta('meta[property="og:title"]',"og:title",title,"property");
     setMeta('meta[property="og:description"]',"og:description",description,"property");
-    setMeta('meta[property="og:type"]',"og:type",route==="/"?"website":"article","property");
+    setMeta('meta[property="og:type"]',"og:type",route==="/"||route==="/products"?"website":"article","property");
     setMeta('meta[property="og:url"]',"og:url",canonicalBase+route,"property");
     setMeta('meta[name="twitter:card"]',"twitter:card","summary_large_image");
     setMeta('meta[name="twitter:title"]',"twitter:title",title);
@@ -106,6 +107,7 @@ const App = ({initialRoute}: {initialRoute?:string}) => {
     if(!link){link=document.createElement("link");link.rel="canonical";document.head.appendChild(link)}
     link.href=canonicalBase+route;
   },[route]);
+  if(route==="/products")return <Suspense fallback={<main className="case-loading" role="status">Loading products…</main>}><ProductsPage/></Suspense>;
   const CaseStudy = caseStudies[route];
   if (CaseStudy) return <Suspense fallback={<main className="case-loading" role="status">Loading case study…</main>}><CaseStudy projectSlug={route.split("/").pop()} /></Suspense>;
   return (
