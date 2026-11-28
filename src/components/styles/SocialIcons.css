@@ -157,3 +157,6 @@ div.resume-button span {
   }
   .resume-button > span{font-size:14px}
 }
+
+@media (min-width:900px){.social-icons a{width:40px;height:40px;align-items:center;justify-content:center}}
+@media (max-width:899px){.resume-button{transform:none;width:44px;height:44px;min-height:44px;padding:0;gap:0;bottom:max(16px, env(safe-area-inset-bottom))}.resume-button > .hover-link{display:none}.resume-button > span{font-size:18px}}
