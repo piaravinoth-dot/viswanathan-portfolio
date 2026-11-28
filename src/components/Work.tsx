@@ -12,8 +12,16 @@ const products:Product[]=[
 {slug:"splitmate",id:"05",title:"SplitMate",subtitle:"Shared expenses, minus the friction.",description:"A private two-person expense experience with encrypted records, flexible splits, balances and settlements.",skills:["Mobile UX","PWA","Financial interactions"],accent:"mint",visual:"split",note:"Expense splitting application"},
 {slug:"clip-studio",id:"06",title:"Clip Studio",subtitle:"One link. A simpler video workflow.",description:"A Windows hybrid media utility for supported public video links, with output choices, download history and Quick Clip editing in one workflow.",skills:["Web product","Responsive UI","Creator workflows"],accent:"sand",visual:"clip",note:"Windows media utility"}
 ];
+const moreProducts=[
+  {name:"Speak & Send",description:"Speak in any Indian language, get polished English to copy and send.",kind:"Voice-to-text · iPhone web app",status:"In testing"},
+  {name:"Balaganesh Jewellers",description:"A jewellery website with Thanga Marabu, a monthly gold-savings plan, for a Tirunelveli showroom.",kind:"Client website · Tamil & English",status:"Private preview"},
+  {name:"CampusHire",description:"A shared dashboard that runs a campus hiring drive, from college outreach to joining.",kind:"Internal recruitment tool",status:"Internal use"},
+  {name:"Telugu Caption Studio",description:"Natural Telugu captions from an image or video, written as header, body and footer.",kind:"AI writing tool",status:"Prototype"},
+  {name:"Maata",description:"Beginner Kannada for Telugu and English speakers, in short staged lessons.",kind:"Language-learning app",status:"Early preview"},
+  {name:"Digital Jathagam Studio",description:"Tamil-first horoscope reports, generated as a printable PDF.",kind:"Tamil product · PDF reports",status:"Prototype"}
+];
 const ProductVisual=({type}:{type:string})=>{
-if(type==="studio")return <div className="pv-studio"><div className="pv-bar"><span className="pv-dots">● ● ●</span><span>AI DESIGN STUDIO</span><span>EXPORT ↗</span></div><div className="pv-studio-main"><div className="pv-tools"><span>✦</span><span>▧</span><span>◫</span><span>◈</span></div><div className="pv-canvas"><img src="/portfolio-media/ai-studio-workspace-82af406d5583.svg" alt="AI Design Studio visual workspace illustration"/><div className="pv-float">✦ &nbsp; Create with intention</div></div><div className="pv-properties"><b>Layers</b><span>01 &nbsp; Artwork</span><span>02 &nbsp; Typography</span><span>03 &nbsp; Background</span></div></div></div>;
+if(type==="studio")return <div className="pv-studio"><div className="pv-bar"><span className="pv-dots">● ● ●</span><span>AI DESIGN STUDIO</span><span>EXPORT ↗</span></div><div className="pv-studio-main"><div className="pv-tools"><span>✦</span><span>▧</span><span>◫</span><span>◈</span></div><div className="pv-canvas"><img width={1200} height={760} src="/portfolio-media/ai-studio-workspace-82af406d5583.svg" alt="AI Design Studio visual workspace illustration"/><div className="pv-float">✦ &nbsp; Create with intention</div></div><div className="pv-properties"><b>Layers</b><span>01 &nbsp; Artwork</span><span>02 &nbsp; Typography</span><span>03 &nbsp; Background</span></div></div></div>;
 if(type==="news")return <div className="pv-dashboard pv-news"><div className="pv-side"><b>C<span>●</span></b><span>⌂</span><span>▤</span><span>◷</span></div><div className="pv-screen"><div className="pv-screen-top">CONTENT STUDIO <span>LIVE FEED <i>●</i></span></div><h3>Today's stories<span>.</span></h3><div className="pv-filter"><b>All sources</b><span>Telangana</span><span>National</span><span>Video</span></div>{["Morning briefing / Top stories","Editorial watch / Developing","Video monitor / New coverage"].map((t,i)=><div className="pv-news-row" key={t}><span className="pv-news-thumb" style={{background:["#b9cbb7","#d6c1a9","#a7bfc0"][i]}}></span><div><small>0{i+1} / SOURCE MONITOR</small><strong>{t}</strong><em>Review &nbsp; · &nbsp; Translate &nbsp; · &nbsp; Save</em></div><span>↗</span></div>)}</div></div>;
 if(type==="analytics")return <div className="pv-dashboard pv-analytics"><div className="pv-screen"><div className="pv-screen-top">SOCIAL INTELLIGENCE <span>OVERVIEW ↗</span></div><h3>Signals, not noise.</h3><div className="pv-metrics"><div><small>ACCOUNTS</small><b>24</b><span>↑ Monitored</span></div><div><small>POSTS TRACKED</small><b>1,284</b><span>↑ Activity</span></div><div><small>PLATFORMS</small><b>03</b><span>● Connected</span></div></div><div className="pv-chart"><div className="pv-chart-head">Content activity <span>LAST 7 DAYS</span></div><div className="pv-bars">{[36,55,44,74,58,91,70,100,80,67,86,62].map((n,i)=><i key={i} style={{height:n+"%"}}/>)}</div></div></div></div>;
 if(type==="tracker")return <div className="pv-dashboard pv-tracker"><div className="pv-screen"><div className="pv-screen-top">CONTENT TRACKER <span>+ ADD LINK</span></div><h3>Every post, accounted for.</h3><div className="pv-track-head"><span>CONTENT / CHANNEL</span><span>PLATFORM</span><span>STATUS</span></div>{[["Campaign creative / 01","Instagram","Captured"],["Editorial update / 02","Facebook","Captured"],["Short video / 03","X","Review"],["Campaign visual / 04","Instagram","Captured"]].map((row,i)=><div className="pv-track-row" key={i}><div><i>▧</i>{row[0]}</div><span>{row[1]}</span><b className={row[2]==="Review"?"pending":""}>{row[2]}</b></div>)}</div></div>;
@@ -137,6 +145,18 @@ return <section className="work-section">
   <div className="orbit-index" aria-label="Choose a product">{products.map((p,i)=><button type="button" key={p.id} aria-current={orbitIndex===i?"true":undefined} className={orbitIndex===i?"orbit-index-active":""} onClick={()=>orbitNext((i-orbitIndex+products.length)%products.length)}>{p.id} <span>{p.title}</span></button>)}</div>
   <p className="orbit-note">{orbitMobile?"SWIPE CARDS OR USE ARROWS TO EXPLORE":"AUTOMATIC ROTATION · USE ARROWS OR PAUSE"} · SIX PRODUCTS</p>
 </div>
+<section className="more-products" aria-labelledby="more-products-heading">
+  <p className="more-products-eyebrow">MORE PRODUCTS &amp; BUILDS</p>
+  <h3 id="more-products-heading">Also designed and built</h3>
+  <ol className="more-products-list" role="list">
+    {moreProducts.map(product=><li key={product.name}>
+      <strong className="more-products-name">{product.name}</strong>
+      <p className="more-products-description">{product.description}</p>
+      <span className="more-products-kind">{product.kind}</span>
+      <span className="more-products-status">{product.status}</span>
+    </li>)}
+  </ol>
+</section>
 <div className="product-outro"><span>DESIGN THAT WORKS AS WELL AS IT LOOKS.</span><a href="#contact">Have a project in mind? <MdArrowOutward/></a></div>
 </div></div>
 </section>;
